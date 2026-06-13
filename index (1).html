@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NayePankh Foundation | Uplifting Underprivileged</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --text:#1a1a1a;
+    --primary:#1e88e5;
+    --secondary:#fbc02d;
+    --section-bg:#f5f7fa;
+    --card-bg:#ffffff;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  [data-theme="dark"]{
+    --bg:#121212;
+    --text:#f1f1f1;
+    --primary:#64b5f6;
+    --secondary:#ffd54f;
+    --section-bg:#1e1e1e;
+    --card-bg:#1e1e1e;
+    --shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:background 0.4s ease, color 0.4s ease;
+  }
+
+  /* NAVBAR */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 6%;
+    background:var(--bg);
+    box-shadow:var(--shadow);
+    z-index:1000;
+    transition:background 0.4s ease;
+  }
+  .logo{
+    font-size:1.4rem;
+    font-weight:700;
+    color:var(--primary);
+  }
+  nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+  }
+  nav a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:600;
+    transition:color 0.3s;
+  }
+  nav a:hover{color:var(--primary);}
+  .theme-toggle{
+    background:none;
+    border:2px solid var(--primary);
+    color:var(--primary);
+    border-radius:20px;
+    padding:6px 14px;
+    cursor:pointer;
+    font-weight:600;
+    transition:all 0.3s;
+  }
+  .theme-toggle:hover{
+    background:var(--primary);
+    color:#fff;
+  }
+  .menu-btn{
+    display:none;
+    font-size:1.6rem;
+    background:none;
+    border:none;
+    color:var(--text);
+    cursor:pointer;
+  }
+
+  /* HERO */
+  .hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 5%;
+    background:linear-gradient(135deg, var(--primary), var(--secondary));
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero h1{
+    font-size:3rem;
+    animation:fadeInDown 1.2s ease;
+  }
+  .hero p{
+    margin-top:15px;
+    font-size:1.2rem;
+    max-width:600px;
+    animation:fadeInUp 1.4s ease;
+  }
+  .hero .tagline{
+    margin-top:8px;
+    font-style:italic;
+    opacity:0.9;
+  }
+  .btn{
+    margin-top:30px;
+    padding:14px 32px;
+    background:#fff;
+    color:var(--primary);
+    border:none;
+    border-radius:30px;
+    font-weight:700;
+    font-size:1rem;
+    cursor:pointer;
+    transition:transform 0.3s, box-shadow 0.3s;
+    animation:fadeInUp 1.6s ease;
+  }
+  .btn:hover{
+    transform:translateY(-4px) scale(1.05);
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+  }
+
+  @keyframes fadeInDown{
+    from{opacity:0;transform:translateY(-30px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes fadeInUp{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* SECTIONS */
+  section{
+    padding:80px 6%;
+  }
+  .section-title{
+    text-align:center;
+    font-size:2.2rem;
+    margin-bottom:10px;
+    color:var(--primary);
+  }
+  .section-sub{
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 50px;
+    opacity:0.8;
+  }
+
+  /* ABOUT */
+  .about{
+    background:var(--section-bg);
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  .about-grid img{
+    width:100%;
+    border-radius:16px;
+    box-shadow:var(--shadow);
+  }
+  .about-text h3{
+    margin-bottom:15px;
+    color:var(--primary);
+  }
+  .about-text p{
+    margin-bottom:15px;
+    line-height:1.7;
+  }
+
+  /* IMPACT STATS */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    text-align:center;
+  }
+  .stat-card{
+    background:var(--card-bg);
+    padding:35px 15px;
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    transition:transform 0.4s;
+  }
+  .stat-card:hover{
+    transform:translateY(-10px);
+  }
+  .stat-card h3{
+    font-size:2.2rem;
+    color:var(--secondary);
+  }
+  .stat-card p{
+    margin-top:8px;
+    font-weight:600;
+  }
+
+  /* PROGRAMS / CAUSES */
+  .programs{
+    background:var(--section-bg);
+  }
+  .program-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+  }
+  .program-card{
+    background:var(--card-bg);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:transform 0.4s, box-shadow 0.4s;
+  }
+  .program-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  }
+  .program-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+  }
+  .program-card .content{
+    padding:20px;
+  }
+  .program-card h3{
+    color:var(--primary);
+    margin-bottom:10px;
+  }
+  .program-card p{
+    line-height:1.6;
+    opacity:0.85;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials{
+    text-align:center;
+  }
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+  }
+  .testi-card{
+    background:var(--card-bg);
+    padding:30px;
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    text-align:left;
+    transition:transform 0.4s;
+  }
+  .testi-card:hover{transform:scale(1.02);}
+  .testi-card p{line-height:1.7; font-style:italic;}
+  .testi-card h4{margin-top:15px; color:var(--primary);}
+
+  /* DONATE / CTA */
+  .donate{
+    background:linear-gradient(135deg, var(--secondary), var(--primary));
+    color:#fff;
+    text-align:center;
+    border-radius:20px;
+    margin:0 6%;
+    padding:60px 5%;
+  }
+  .donate h2{font-size:2rem; margin-bottom:15px;}
+  .donate p{max-width:600px; margin:0 auto 25px; opacity:0.95;}
+  .donate .btn{background:#fff; color:var(--primary);}
+
+  /* CONTACT */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  .contact-info p{
+    margin-bottom:15px;
+    line-height:1.6;
+  }
+  .contact-info span{
+    color:var(--primary);
+    font-weight:700;
+  }
+  form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+  }
+  form input, form textarea{
+    padding:14px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    background:var(--card-bg);
+    color:var(--text);
+    font-family:inherit;
+    font-size:1rem;
+  }
+  form button{
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:var(--primary);
+    color:#fff;
+    font-weight:700;
+    cursor:pointer;
+    transition:opacity 0.3s;
+  }
+  form button:hover{opacity:0.85;}
+
+  /* FOOTER */
+  footer{
+    text-align:center;
+    padding:25px;
+    background:var(--section-bg);
+    font-size:0.9rem;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.active{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .program-grid{grid-template-columns:1fr 1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+  }
+  @media(max-width:600px){
+    nav ul{
+      position:absolute;
+      top:100%;
+      left:0;
+      right:0;
+      background:var(--bg);
+      flex-direction:column;
+      align-items:center;
+      gap:0;
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.4s ease;
+      box-shadow:var(--shadow);
+    }
+    nav ul.open{
+      max-height:300px;
+    }
+    nav ul li{
+      padding:15px 0;
+      width:100%;
+      text-align:center;
+    }
+    .menu-btn{display:block;}
+    .hero h1{font-size:2.2rem;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .program-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body data-theme="light">
+
+<header>
+  <div class="logo">🕊️ NayePankh Foundation</div>
+  <nav>
+    <ul id="navList">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#testimonials">Stories</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <h1>Giving Wings to the Underprivileged</h1>
+  <p>NayePankh Foundation is a UP Govt, 80G & 12A registered NGO, working towards uplifting underprivileged communities across India through food, education, healthcare and dignity.</p>
+  <p class="tagline">"Service to mankind is service to God."</p>
+  <button class="btn" onclick="document.getElementById('donate').scrollIntoView({behavior:'smooth'})">Donate Now</button>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <h2 class="section-title reveal">About Us</h2>
+  <p class="section-sub reveal">One of the largest student-led NGOs in India, dedicated to creating real change.</p>
+  <div class="about-grid">
+    <img class="reveal" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80" alt="Volunteers helping community">
+    <div class="about-text reveal">
+      <h3>Who We Are</h3>
+      <p>NayePankh Foundation began during the COVID-19 crisis with a simple mission — to help people survive the toughest of times. Today, we are a UP Government registered, 80G & 12A certified NGO, run entirely by passionate students and young volunteers from across the country.</p>
+      <h3>Our Mission</h3>
+      <p>We work to provide food, sanitary napkins, clothes, and education to underprivileged communities, while spreading awareness about hygiene, kindness, and social responsibility. We've impacted over 2 lakh lives so far — and we're just getting started.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STATS -->
+<section id="impact">
+  <h2 class="section-title reveal">Our Impact</h2>
+  <p class="section-sub reveal">Numbers that reflect real change in real lives.</p>
+  <div class="stats">
+    <div class="stat-card reveal">
+      <h3>2,00,000+</h3>
+      <p>People Helped</p>
+    </div>
+    <div class="stat-card reveal">
+      <h3>30,000+</h3>
+      <p>Interns Trained</p>
+    </div>
+    <div class="stat-card reveal">
+      <h3>500+</h3>
+      <p>Team Members</p>
+    </div>
+    <div class="stat-card reveal">
+      <h3>5+ Years</h3>
+      <p>Of Service</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <h2 class="section-title reveal">Our Programs</h2>
+  <p class="section-sub reveal">Different initiatives, one shared purpose — uplifting lives.</p>
+  <div class="program-grid">
+    <div class="program-card reveal">
+      <img src="https://images.unsplash.com/photo-1593113646773-028c64a8f1b8?auto=format&fit=crop&w=600&q=80" alt="Food distribution">
+      <div class="content">
+        <h3>🍛 Food Distribution</h3>
+        <p>Distributing meals to underprivileged families and stray animals across communities.</p>
+      </div>
+    </div>
+    <div class="program-card reveal">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80" alt="Education for children">
+      <div class="content">
+        <h3>📚 Education Drive</h3>
+        <p>Providing books, supplies and basic education support to underprivileged children.</p>
+      </div>
+    </div>
+    <div class="program-card reveal">
+      <img src="https://images.unsplash.com/photo-1532635241-17e820acc59f?auto=format&fit=crop&w=600&q=80" alt="Sanitary awareness">
+      <div class="content">
+        <h3>💗 Hygiene Awareness</h3>
+        <p>Spreading awareness and distributing sanitary essentials among women and youth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <h2 class="section-title reveal">Voices From Our Family</h2>
+  <p class="section-sub reveal">What our interns and volunteers say about us.</p>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <p>Working with NayePankh gave me a real sense of purpose. Serving the community while learning practical skills was an unforgettable experience.</p>
+      <h4>— A NayePankh Intern</h4>
+    </div>
+    <div class="testi-card reveal">
+      <p>Connecting with people who share the same intention of helping others is truly special. Proud to be part of this family.</p>
+      <h4>— A NayePankh Volunteer</h4>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section>
+  <div class="donate reveal" id="donate">
+    <h2>Be a Part of the Change</h2>
+    <p>Your small contribution can provide food, education and dignity to someone who needs it the most. Join us in making the world a better place.</p>
+    <button class="btn">Donate Now</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title reveal">Get In Touch</h2>
+  <p class="section-sub reveal">Have questions or want to volunteer? Reach out to us.</p>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p><span>📍 Location:</span> Kanpur, Uttar Pradesh, India</p>
+      <p><span>📞 Phone:</span> 8318500748</p>
+      <p><span>🌐 Website:</span> nayepankh.com</p>
+      <p><span>📷 Instagram:</span> @nayepankhfoundation</p>
+      <p><span>👥 Volunteers:</span> 500+ student volunteers across India</p>
+    </div>
+    <form class="reveal" onsubmit="event.preventDefault(); alert('Thank you! Your message has been noted.');">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 NayePankh Foundation — UP Govt. Registered NGO | 80G & 12A Certified | Made with 💙 by an intern</p>
+</footer>
+
+<script>
+  // Dark mode toggle
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    const body = document.body;
+    const isDark = body.getAttribute('data-theme') === 'dark';
+    body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeToggle.textContent = isDark ? '🌙 Dark' : '☀️ Light';
+  });
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const navList = document.getElementById('navList');
+  menuBtn.addEventListener('click', () => navList.classList.toggle('open'));
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+  // Scroll reveal animation
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('active');
+      }
+    });
+  }, {threshold: 0.15});
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
